@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gaming Hub Assignment</title>
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body onload="showWelcomePopup()">
+    
+    <div class="container">
+        <h1>🎮 Gaming Hub</h1>
+        <div style="text-align: center;">
+            <span class="student-info">
+                👤 Risper Meki &nbsp;|&nbsp; 🆔 26-0479
+            </span>
+        </div>
+
+        <!-- Gaming Media Section -->
+        <div class="media-section">
+            <h2>🎯 Featured Game</h2>
+            
+            <!-- Gaming Image -->
+            <img 
+                src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&h=300&fit=crop" 
+                alt="Gaming Setup" 
+                class="gaming-image"
+            />
+            
+            <!-- Gaming Video -->
+            <video controls class="gaming-video">
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+            </video>
+            
+            <p class="media-caption">🎮 Experience the ultimate gaming adventure!</p>
+        </div>
+
+        <!-- Registration Form -->
+        <form onsubmit="return validateForm()">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="e.g. Alex Rivera" />
+
+            <label for="email">Email Address</label>
+            <input type="text" id="email" placeholder="player@example.com" />
+
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" placeholder="+254 700 123 456" />
+
+            <label for="gender">Gender</label>
+            <select id="gender">
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Non-binary">Non-binary</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+
+            <button type="submit">🚀 Register</button>
+        </form>
+    </div>
+
+    <script>
+        /**
+         * Welcome popup - displays when page loads
+         * Shows a gaming-themed welcome message
+         */
+        function showWelcomePopup() {
+            alert("🎮 Welcome to Gaming Hub!\n\n" +
+                  "⚔️ Level up your gaming experience!\n" +
+                  "🎯 Join our community of gamers worldwide.\n\n" +
+                  "🕹️ Register now to unlock exclusive content!");
+        }
+
+        /**
+         * Form validation with JavaScript popups
+         * Checks: empty fields, email format (@ and .), phone length
+         * Shows appropriate popup alerts
+         */
+        function validateForm() {
+            // Get field values and trim whitespace
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const gender = document.getElementById("gender").value;
+
+            // ---------- Check for empty fields ----------
+            if (name === "" || email === "" || phone === "" || gender === "") {
+                alert("❌ Registration Declined!\n\n" +
+                      "⚠️ Please fill in ALL fields before submitting.\n" +
+                      "All fields are required to join Gaming Hub.");
+                return false;
+            }
+
+            // ---------- Email validation ----------
+            // Must contain '@' and '.' (example: stacey20@gmail.com)
+            if (!email.includes("@") || !email.includes(".")) {
+                alert("❌ Registration Declined!\n\n" +
+                      "📧 Invalid email format!\n" +
+                      "Please use a valid email like: stacey20@gmail.com");
+                return false;
+            }
+
+            // Additional email rules: '@' before '.' and proper format
+            const atIndex = email.indexOf("@");
+            const dotIndex = email.lastIndexOf(".");
+            if (atIndex === -1 || dotIndex === -1 || atIndex > dotIndex) {
+                alert("❌ Registration Declined!\n\n" +
+                      "📧 Invalid email format!\n" +
+                      "Email must have '@' before '.'\n" +
+                      "Example: stacey20@gmail.com");
+                return false;
+            }
+
+            if (atIndex < 2) {
+                alert("❌ Registration Declined!\n\n" +
+                      "📧 Invalid email format!\n" +
+                      "Username must be at least 2 characters before '@'\n" +
+                      "Example: stacey20@gmail.com");
+                return false;
+            }
+
+            if (email.length - dotIndex - 1 < 2) {
+                alert("❌ Registration Declined!\n\n" +
+                      "📧 Invalid email format!\n" +
+                      "Domain extension must be at least 2 characters\n" +
+                      "Example: stacey20@gmail.com");
+                return false;
+            }
+
+            // ---------- Phone number validation ----------
+            const digitsOnly = phone.replace(/\D/g, "");
+            if (digitsOnly.length < 7) {
+                alert("❌ Registration Declined!\n\n" +
+                      "📞 Invalid phone number!\n" +
+                      "Please enter a valid phone number (e.g., 0712345678).");
+                return false;
+            }
+
+            // ---------- Success - show welcome popup ----------
+            alert(
+                "🎮 WELCOME TO GAMING HUB! 🎮\n\n" +
+                "✅ Registration Successful!\n\n" +
+                "👤 Player Name   : " + name + "\n" +
+                "📧 Email         : " + email + "\n" +
+                "📱 Phone         : " + phone + "\n" +
+                "⚥ Gender        : " + gender + "\n\n" +
+                "🕹️ Get ready to game!\n" +
+                "🎯 Level up your skills with us!"
+            );
+
+            // Return false to prevent actual form submission (demo mode)
+            return false;
+        }
+    </script>
+
+</body>
+</html>
